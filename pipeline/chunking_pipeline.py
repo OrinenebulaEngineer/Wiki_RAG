@@ -42,8 +42,7 @@ def chunking_pipeline():
     output_dir.mkdir(parents=True, exist_ok=True)
         
     output_file = Path(output_dir /"debug_chunks.csv")
-
-    df_chunks = pd.DataFrame([{"doc_id": c.meta["id"], "chunk_id": c.meta["chunk_id"], "text": c.text} for c in chunks])
+    df_chunks = pd.DataFrame([{"id" : f"{c.meta['id']}_{c.meta['chunk_id']}", "doc_id": c.meta["id"], "chunk_id": c.meta["chunk_id"], "text": c.text} for c in chunks])
     df_chunks.to_csv(str(output_file), encoding="utf-8", mode="a", index=False)
 
     logging.info(f"Dataset processing completed. Total chunks created: {len(chunks)}")
